@@ -102,12 +102,19 @@
     }
     heading.textContent = name || "微信公众号";
     if (qr) {
-      const image = add(body, "img", "", "qr");
+      const frame = add(body, "div", "", "qr-frame");
+      const image = add(frame, "img", "", "qr");
       image.alt = (name || "微信公众号") + "二维码";
-      const hint = add(body, "p", "请使用微信扫码，或在微信中长按识别二维码。");
+      const hint = add(body, "p", "微信扫码或长按识别二维码。");
       image.addEventListener("error", () => {
-        image.remove();
+        frame.remove();
         hint.textContent = name || id ? "请在微信中搜索公众号。" : "二维码暂时无法显示。";
+      });
+      image.addEventListener("load", () => {
+        // This WeChat poster includes the account name and instructions below the code.
+        if (image.naturalWidth === 1059 && image.naturalHeight === 1164) {
+          frame.classList.add("wechat-poster");
+        }
       });
       image.src = qr;
     } else {

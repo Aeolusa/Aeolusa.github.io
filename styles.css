@@ -237,11 +237,21 @@ details { padding-block: 1rem; }
 summary { font: 600 1.1rem/1.5 var(--serif); cursor: pointer; }
 summary::marker { color: var(--accent); font-size: .85em; }
 .note { white-space: pre-line; }
-.qr {
-  width: min(100%, 13.5rem);
-  height: auto;
+.qr-frame {
+  width: min(100%, 15rem, 38dvh);
   margin: 1rem auto;
-  border: 10px solid white;
+  overflow: hidden;
+  background: white;
+}
+.qr { width: 100%; height: auto; }
+dialog:has(.qr-frame) h2 { font-variant-numeric: lining-nums; }
+/* Show the 730px square around the code. Keep the complete image for long-press. */
+.wechat-poster { aspect-ratio: 1; position: relative; }
+.wechat-poster .qr {
+  position: absolute;
+  width: 145.07%;
+  top: -13.3%;
+  left: -22.54%;
 }
 .copy {
   display: block;

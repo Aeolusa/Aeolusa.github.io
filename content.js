@@ -7,9 +7,9 @@ window.journal = {
 
   channels: {
     wechat: {
-      name: "",    // 公众号名称
-      id: "",      // 微信号
-      qr: ""       // 例如 "assets/wechat.png"
+      name: "0x40",
+      id: "love_for_a_chip",
+      qr: "assets/wechat.jpg"
     },
     xiaohongshu: "", // 小红书个人主页的完整 https 链接
     zhihu: ""        // 知乎个人主页的完整 https 链接
